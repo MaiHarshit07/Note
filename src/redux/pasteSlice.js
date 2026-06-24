@@ -18,13 +18,13 @@ export const pasteSlice = createSlice({
       //key hai pastes value hai state.paste
     },
 
-    updateToPaste: (state, action,title  ) => {
+    updateToPaste: (state, action, title) => {
       // added a check  ki agr title already exist kar raha hoga to toast dedo ki title exists aur try some other title
 
       // iske liye local storage se sare titles ko check karna padega aur agr ho to conditional ki help se toast dedo
       // localStorage.getItem() ka use karte hain jab data access karna ho tab par agar json format me save hai tab us case me parse karna hoga
 
-      if (JSON.parse(localStorage.getItem(title) )) {
+      if (JSON.parse(localStorage.getItem(title))) {
         toast.success("this title already exist.");
       } else {
         const paste = action.payload;
